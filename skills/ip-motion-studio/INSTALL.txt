@@ -1,0 +1,30 @@
+IP 角色动图工坊 · Codex 安装说明
+
+从 GitHub 安装
+安装了 Node.js 的用户可以在终端运行以下命令，然后新开一个 Codex 对话。
+
+npx skills add tshunpeng/agent-skills --skill ip-motion-studio --agent codex --global
+
+也可以下载并解压整个仓库，将 skills/ip-motion-studio 文件夹复制到 ~/.agents/skills/。
+
+使用单独的 Skill 压缩包安装
+将 ip-motion-studio.zip 保存到自己的下载文件夹 Downloads。根据系统，在终端复制运行对应命令。如果文件放在别处，把命令中的 ZIP 路径换成实际路径。
+
+macOS / Linux 终端
+
+mkdir -p "$HOME/.agents/skills"
+unzip -n "$HOME/Downloads/ip-motion-studio.zip" -d "$HOME/.agents/skills"
+
+Windows PowerShell
+
+Expand-Archive -LiteralPath "$HOME/Downloads/ip-motion-studio.zip" -DestinationPath "$HOME/.agents/skills"
+
+试用
+安装后新开一个 Codex 对话，输入下面这句话。若技能列表尚未刷新，重启 Codex。
+
+用 $ip-motion-studio 把随包的水壶分镜做成眨眼的透明 GIF。
+
+也可以上传自己的角色图并描述动作，或直接描述要新画的角色。Codex 读取用户级技能目录中的 ip-motion-studio/SKILL.md。原 ZIP 可连同这段说明转发给其他人。
+
+第一次导出
+技能安装完成后，制作 GIF 等动图需要 Python 3.9+ 和 Pillow 10+。可以让 Codex 代为检查并在项目虚拟环境中安装 Pillow。视频导出还需要 PATH 中可用的 FFmpeg 和对应编码器。Apple HEVC 透明视频使用 macOS 的 avconvert。
