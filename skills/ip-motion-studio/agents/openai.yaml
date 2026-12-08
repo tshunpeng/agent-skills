@@ -1,0 +1,4 @@
+interface:
+  display_name: "IP 角色动图工坊"
+  short_description: "从参考图或文字制作角色动作，导出透明 GIF、动图或透明视频"
+  default_prompt: "用 $ip-motion-studio 把我上传的角色做成挥手循环，给我透明 GIF 和适合网页的透明视频。"
