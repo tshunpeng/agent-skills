@@ -87,10 +87,10 @@ def prepare(args):
     return poses
 
 
-def save_gif(frames, delays, path, once):
+def save_gif(frames, delays, path, once, colors=255):
     with path.open("wb") as out:
         for i, frame in enumerate(frames):
-            indexed = frame.convert("RGB").quantize(colors=255)
+            indexed = frame.convert("RGB").quantize(colors=colors)
             indexed.putpalette((indexed.getpalette() + [0, 0, 0]*256)[:768])
             indexed.paste(255, mask=frame.getchannel("A").point(lambda a: 255 if a < 128 else 0))
             if i == 0:
